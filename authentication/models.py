@@ -8,14 +8,15 @@ class User(AbstractUser):
     profile_photo = models.ImageField(verbose_name="Photo de profile", null=True, blank=True)
     tel = models.CharField(max_length=12, verbose_name="Numéro de telephone")
 
-    # STUDENT = 'STUDENT',
-    # PROFESSOR = 'PROFESSOR'
-    # ROLE_CHOICES = (
-    #     (STUDENT, 'Etudiant'),
-    #     (PROFESSOR, 'Professeur'),
-    # )
-    #
-    # role = models.CharField(choices=ROLE_CHOICES, max_length=20, verbose_name='Rôle')
+    STUDENT = 'STUDENT'
+    PROFESSOR = 'PROFESSOR'
+
+    ROLE_CHOICES = (
+        (STUDENT, 'Etudiant'),
+        (PROFESSOR, 'Professeur'),
+    )
+
+    role = models.CharField(choices=ROLE_CHOICES, max_length=20, verbose_name='Rôle', null=True)
 
 
 class Student(models.Model):
