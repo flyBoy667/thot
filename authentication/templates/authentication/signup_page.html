@@ -1,7 +1,38 @@
 {% extends 'base.html' %}
+{% load static %}
 
+{% block style %}
+    {% static 'css/register.css' %}
+{% endblock %}
 {% block content %}
-    <form method="post">
-        {{ form.as_p }}
-    </form>
+    <div class="container">
+        <div class="register-box">
+            <h1>Inscription</h1>
+            <form>
+                {#                <div class="input-group">#}
+                {#                    <input type="text" id="fullname" required>#}
+                {#                    <label for="fullname">Nom complet</label>#}
+                {#                </div>#}
+                {% for field in form %}
+                    <div class="input-group">
+                        {% if field.name == "role" %}
+                            {{ field.label }}
+                            {{ field }}
+                        {% else %}
+                            {{ field }}
+                            <label for="id_{{ field.name }}">{{ field.label }}</label>
+                        {% endif %}
+
+                    </div>
+                {% endfor %}
+                <button type="submit" class="register-btn">S'inscrire</button>
+            </form>
+            <p class="login-link">Déjà inscrit ? <a href="login.html">Connectez-vous ici</a></p>
+        </div>
+        <div class="decoration">
+            <div class="circle"></div>
+            <div class="square"></div>
+            <div class="triangle"></div>
+        </div>
+    </div>
 {% endblock %}
