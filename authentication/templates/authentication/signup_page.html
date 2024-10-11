@@ -13,10 +13,6 @@
             <h1>Inscription</h1>
             <form action="" method="post">
                 {% csrf_token %}
-                {#                <div class="input-group">#}
-                {#                    <input type="text" id="fullname" required>#}
-                {#                    <label for="fullname">Nom complet</label>#}
-                {#                </div>#}
                 {% for field in form %}
                     <div class="input-group">
                         <label for="id_{{ field.name }}">{{ field.label }}</label>
@@ -25,7 +21,7 @@
                 {% endfor %}
                 <button type="submit" class="register-btn">S'inscrire</button>
             </form>
-            <p class="login-link">Déjà inscrit ? <a href="login.html">Connectez-vous ici</a></p>
+            <p class="login-link">Déjà inscrit ? <a href="{% url 'login' %}">Connectez-vous ici</a></p>
         </div>
         <div class="decoration">
             <div class="circle"></div>

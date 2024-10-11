@@ -1,4 +1,4 @@
-from django.contrib.auth import login
+from django.contrib.auth import login, logout
 from django.shortcuts import render, redirect
 
 from authentication.forms import SignupForm
@@ -20,3 +20,8 @@ def signup_page(request):
             login(request, user)
             return redirect('home')
     return render(request, 'authentication/signup_page.html', {'form': form})
+
+
+def logout_user(request):
+    logout(request)
+    return redirect('login')
