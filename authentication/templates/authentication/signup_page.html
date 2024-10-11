@@ -5,24 +5,22 @@
     {% static 'css/register.css' %}
 {% endblock %}
 {% block content %}
+    {% if form.errors %}
+        {{ form.errors }}
+    {% endif %}
     <div class="container">
         <div class="register-box">
             <h1>Inscription</h1>
-            <form>
+            <form action="" method="post">
+                {% csrf_token %}
                 {#                <div class="input-group">#}
                 {#                    <input type="text" id="fullname" required>#}
                 {#                    <label for="fullname">Nom complet</label>#}
                 {#                </div>#}
                 {% for field in form %}
                     <div class="input-group">
-                        {% if field.name == "role" %}
-                            {{ field.label }}
-                            {{ field }}
-                        {% else %}
-                            {{ field }}
-                            <label for="id_{{ field.name }}">{{ field.label }}</label>
-                        {% endif %}
-
+                        <label for="id_{{ field.name }}">{{ field.label }}</label>
+                        {{ field }}
                     </div>
                 {% endfor %}
                 <button type="submit" class="register-btn">S'inscrire</button>

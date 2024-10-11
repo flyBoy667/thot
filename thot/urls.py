@@ -20,6 +20,8 @@ import authentication.views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("home/", authentication.views.home_page, name="home"),
+
     # path('login/', authentication.views, name='login'),
     path("signup/", authentication.views.signup_page, name="signup"),
 ]
