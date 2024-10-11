@@ -18,6 +18,9 @@ class User(AbstractUser):
 
     role = models.CharField(choices=ROLE_CHOICES, max_length=20, verbose_name='Rôle', null=True)
 
+    def __str__(self):
+        return self.first_name + ' ' + self.last_name
+
 
 class Student(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, primary_key=True)

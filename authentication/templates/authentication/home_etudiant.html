@@ -23,14 +23,14 @@
             </ul>
             <div class="user-profile">
                 <img src="{% static 'images/student.png' %}" alt="Photo de profil" width="40" height="40">
-                <span>John Doe</span>
+                <span>{{ user.username }}</span>
             </div>
             <a href="{% url 'logout' %}" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
 
         </nav>
         <main class="main-content">
             <header class="main-header">
-                <h1>Bienvenue, John Doe</h1>
+                <h1>Bienvenue, {{ user }}</h1>
                 <div class="header-actions">
                     <button class="notification-btn"><i class="fas fa-bell"></i></button>
                     <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
@@ -105,7 +105,7 @@
                     <h2>Assistant IA</h2>
                     <div class="ai-chat">
                         <div class="chat-messages" id="chatMessages">
-                            <div class="message ai">Bonjour John ! Comment puis-je vous aider aujourd'hui ?</div>
+                            <div class="message ai">Bonjour {{ user.first_name }} ! Comment puis-je vous aider aujourd'hui ?</div>
                         </div>
                         <form id="aiChatForm" class="chat-input">
                             <input type="text" placeholder="Posez votre question..." required>
