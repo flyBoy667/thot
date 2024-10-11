@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block style %}
+    {% static 'css/home_etudiant.css' %}
+{% endblock %}
+{% block js %}
+    {% static 'js/students.js' %}
+{% endblock %}
+{% block content %}
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <img src="{% static 'images/school_logo.avif' %}" alt="Logo de l'université" width="50" height="50">
+                <span>Thot</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="#"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="#"><i class="fas fa-book"></i> Cours</a></li>
+                <li><a href="#"><i class="fas fa-calendar"></i> Planning</a></li>
+                <li><a href="#"><i class="fas fa-tasks"></i> Devoirs</a></li>
+                <li><a href="#"><i class="fas fa-chart-bar"></i> Résultats</a></li>
+                <li><a href="#"><i class="fas fa-comments"></i> Forum</a></li>
+            </ul>
+            <div class="user-profile">
+                <img src="{% static 'images/student.png' %}" alt="Photo de profil" width="40" height="40">
+                <span>John Doe</span>
+            </div>
+            <a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+
+        </nav>
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Bienvenue, John Doe</h1>
+                <div class="header-actions">
+                    <button class="notification-btn"><i class="fas fa-bell"></i></button>
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                </div>
+            </header>
+            <div class="dashboard-grid">
+                <section class="quick-stats">
+                    <div class="stat-card">
+                        <h3>Moyenne générale</h3>
+                        <p class="stat-value">16.8 / 20</p>
+                        <div class="progress-bar" style="--progress: 84%"></div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Assiduité</h3>
+                        <p class="stat-value">95%</p>
+                        <div class="progress-bar" style="--progress: 95%"></div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Devoirs à rendre</h3>
+                        <p class="stat-value">3</p>
+                        <p class="stat-subtitle">Cette semaine</p>
+                    </div>
+                </section>
+                <section class="upcoming-events">
+                    <h2>Événements à venir</h2>
+                    <ul class="event-list">
+                        <li>
+                            <div class="event-date">15 Mai</div>
+                            <div class="event-details">
+                                <h4>Examen de Mathématiques</h4>
+                                <p>9h00 - 11h00, Amphi A</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="event-date">18 Mai</div>
+                            <div class="event-details">
+                                <h4>Rendu de projet Web</h4>
+                                <p>Avant 23h59</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="event-date">20 Mai</div>
+                            <div class="event-details">
+                                <h4>Conférence IA</h4>
+                                <p>14h00 - 16h00, Amphi B</p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+                <section class="quick-access">
+                    <h2>Accès rapide</h2>
+                    <div class="quick-access-grid">
+                        <a href="#" class="quick-access-item">
+                            <i class="fas fa-book-open"></i>
+                            <span>Bibliothèque en ligne</span>
+                        </a>
+                        <a href="#" class="quick-access-item">
+                            <i class="fas fa-video"></i>
+                            <span>Cours en direct</span>
+                        </a>
+                        <a href="#" class="quick-access-item">
+                            <i class="fas fa-users"></i>
+                            <span>Groupes d'étude</span>
+                        </a>
+                        <a href="#" class="quick-access-item">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Support étudiant</span>
+                        </a>
+                    </div>
+                </section>
+                <section class="ai-assistant">
+                    <h2>Assistant IA</h2>
+                    <div class="ai-chat">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message ai">Bonjour John ! Comment puis-je vous aider aujourd'hui ?</div>
+                        </div>
+                        <form id="aiChatForm" class="chat-input">
+                            <input type="text" placeholder="Posez votre question..." required>
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+{% endblock %}
