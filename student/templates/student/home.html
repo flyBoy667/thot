@@ -1,33 +1,14 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block style %}
-    {% static 'css/home_etudiant.css' %}
+    {% static 'css/student/home.css' %}
 {% endblock %}
 {% block js %}
-    {% static 'js/students.js' %}
+    {% static 'js/student/students.js' %}
 {% endblock %}
 {% block content %}
     <div class="app-container">
-        <nav class="sidebar">
-            <div class="logo">
-                <img src="{% static 'images/school_logo.avif' %}" alt="Logo de l'université" width="50" height="50">
-                <span>Thot</span>
-            </div>
-            <ul class="nav-links">
-                <li class="active"><a href="#"><i class="fas fa-home"></i> Accueil</a></li>
-                <li><a href="#"><i class="fas fa-book"></i> Cours</a></li>
-                <li><a href="#"><i class="fas fa-calendar"></i> Planning</a></li>
-                <li><a href="#"><i class="fas fa-tasks"></i> Devoirs</a></li>
-                <li><a href="#"><i class="fas fa-chart-bar"></i> Résultats</a></li>
-                <li><a href="#"><i class="fas fa-comments"></i> Forum</a></li>
-            </ul>
-            <div class="user-profile">
-                <img src="{% static 'images/student.png' %}" alt="Photo de profil" width="40" height="40">
-                <span>{{ user.username }}</span>
-            </div>
-            <a href="{% url 'logout' %}" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
-
-        </nav>
+       {% include 'student/partials/navbar.html' %}
         <main class="main-content">
             <header class="main-header">
                 <h1>Bienvenue, {{ user }}</h1>

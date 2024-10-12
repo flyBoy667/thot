@@ -1,0 +1,22 @@
+{% load static %}
+{% load navigation_tags %}
+<nav class="sidebar">
+    <div class="logo">
+        <img src="{% static 'images/school_logo.avif' %}" alt="Logo de l'université" width="50" height="50">
+        <span>Thot</span>
+    </div>
+    <ul class="nav-links">
+        <li class="{% active_class 'home' %}"><a href="{% url 'home' %}"><i class="fas fa-home"></i> Accueil</a></li>
+        <li class="{% active_class 'courses' %}"><a href="{% url 'courses' %}"><i class="fas fa-book"></i> Cours</a></li>
+        <li><a href="#"><i class="fas fa-calendar"></i> Planning</a></li>
+        <li><a href="#"><i class="fas fa-tasks"></i> Devoirs</a></li>
+        <li><a href="#"><i class="fas fa-chart-bar"></i> Résultats</a></li>
+        <li><a href="#"><i class="fas fa-comments"></i> Forum</a></li>
+    </ul>
+    <div class="user-profile">
+        <img src="{% static 'images/student.png' %}" alt="Photo de profil" width="40" height="40">
+        <span>{{ user.username }}</span>
+    </div>
+    <a href="{% url 'logout' %}" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+
+</nav>
