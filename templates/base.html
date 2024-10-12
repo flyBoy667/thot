@@ -7,7 +7,7 @@
     <title>Connexion - Gestion Universitaire Futuriste</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-{#    <link rel="stylesheet" href="{% static 'css/app.css' %}">#}
+    {#    <link rel="stylesheet" href="{% static 'css/app.css' %}">#}
     <link rel="stylesheet" href="{% block  style %}{% endblock %}">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
 
@@ -17,8 +17,8 @@
 
 {% endblock %}
 
-<script src="{% block js %}
-	
+<script defer type="module" src="{% block js %}
+
 {% endblock %}"></script>
 </body>
 </html>

@@ -1,50 +1,23 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Graphique de progression des cours
-    const ctx = document.getElementById('courseProgressChart').getContext('2d');
-    new Chart(ctx, {
-        type: 'radar',
-        data: {
-            labels: ['Mathématiques', 'Informatique', 'Physique', 'Anglais', 'Projet'],
-            datasets: [{
-                label: 'Progression (%)',
-                data: [75, 68, 90, 80, 85],
-                fill: true,
-                backgroundColor: 'rgba(74, 108, 247, 0.2)',
-                borderColor: 'rgb(74, 108, 247)',
-                pointBackgroundColor: 'rgb(74, 108, 247)',
-                pointBorderColor: '#fff',
-                pointHoverBackgroundColor: '#fff',
-                pointHoverBorderColor: 'rgb(74, 108, 247)'
-            }]
-        },
-        options: {
-            elements: {
-                line: {
-                    borderWidth: 3
-                }
-            },
-            scales: {
-                r: {
-                    angleLines: {
-                        display: false
-                    },
-                    suggestedMin: 0,
-                    suggestedMax: 100
-                }
-            }
-        }
-    });
+// import OpenAI from "/openai";
+//
+// const openAIClient = new OpenAI({
+//     apiKey: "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",
+// })
+//
+// const completion = await openAIClient.chat.completions.create({
+//     model: "gpt-4o-mini",
+//     messages: [
+//         {role: "system", content: "You are a helpful assistant."},
+//         {
+//             role: "user",
+//             content: "Write a haiku about recursion in programming.",
+//         },
+//     ],
+// });
+//
+// console.log(completion.choices[0].message);
 
-    // Basculement du thème clair/sombre
-    const themeToggle = document.getElementById('themeToggle');
-    themeToggle.addEventListener('click', () => {
-        document.body.classList.toggle('dark-theme');
-        const icon = themeToggle.querySelector('i');
-        icon.classList.toggle('fa-moon');
-        icon.classList.toggle('fa-sun');
-    });
-
-    // Gestion du chat IA
+document.addEventListener('DOMContentLoaded', async () => {
     const chatForm = document.getElementById('aiChatForm');
     const chatMessages = document.getElementById('chatMessages');
 
@@ -52,13 +25,32 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         const input = chatForm.querySelector('input');
         const message = input.value.trim();
+        console.log(message);
+        console.log(JSON.stringify({message: message}))
+
         if (message) {
+            // Envoyer la requête à Django
+            fetch("http://localhost:8001/open-ai-response", { // Assure-toi que l'URL correspond bien à ta route
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify({message: message})  // Utiliser le message de l'utilisateur
+            })
+                .then(response => response.json())  // Conversion de la réponse en JSON
+                .then(data => {
+                    console.log(data)
+                    addMessage('ai', data.result);
+                })
+                .catch(error => {
+                    console.error('Erreur lors de la requête:', error);
+                    addMessage('ai', "Erreur lors de la communication avec le serveur.");
+                });
+
+            // Ajouter le message de l'utilisateur à l'interface
             addMessage('user', message);
             input.value = '';
-            // Simuler une réponse de l'IA après un court délai
-            setTimeout(() => {
-                addMessage('ai', "Je suis désolé, je suis un assistant IA simulé et je ne peux pas vraiment répondre à votre question. Dans une vraie application, je serais capable de vous aider avec vos questions académiques.");
-            }, 1000);
         }
     });
 
