@@ -22,9 +22,5 @@ class User(AbstractUser):
         return self.first_name + ' ' + self.last_name
 
 
-class Student(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE, primary_key=True)
-
-
 class Professor(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, primary_key=True)

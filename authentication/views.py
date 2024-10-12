@@ -6,7 +6,7 @@ from authentication.forms import SignupForm
 
 # Create your views here.
 def home_page(request):
-    return render(request, 'authentication/home_etudiant.html')
+    return render(request, 'student/home.html')
 
 
 def signup_page(request):
