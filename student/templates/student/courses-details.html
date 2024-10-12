@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block style %}
+    {% static 'css/student/home.css' %}
+{% endblock %}
+{% block js %}
+    {% static 'js/student/cours-details.js' %}
+{% endblock %}
+{% block content %}
+    <div class="app-container">
+        {% include 'student/partials/navbar.html' %}
+        <main class="main-content">
+            <header class="main-header">
+                <h1>{{ course.title }}</h1>
+                <div class="header-actions">
+                    <button class="notification-btn"><i class="fas fa-bell"></i></button>
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                </div>
+            </header>
+            <div class="course-details">
+                <section class="course-info">
+                    <div class="course-header">
+                        <div class="course-icon"><i class="fas fa-code"></i></div>
+                        <div>
+                            <h2>Math</h2>
+                            <p>Professeur: John Doe</p>
+                            <p>Code du cours: 1233</p>
+                            <p>Crédits: 12 ECTS</p>
+                        </div>
+                    </div>
+                    <div class="course-description">
+                        <h3>Description du cours</h3>
+                        <p>Cours de math</p>
+                    </div>
+                    <div class="course-progress">
+                        <h3>Progression du cours</h3>
+                        <div class="progress-bar" style="--progress: 12%"></div>
+                        <span>12% complété</span>
+                    </div>
+                </section>
+
+                <section class="course-resources">
+                    <h3>Ressources du cours</h3>
+                    <ul class="resource-list">
+                        <li class="resource-item">
+                            <i class="fas fa-calculator"></i>
+                            <a href="#" target="_blank">Titre</a>
+                            <span class="resource-type">pdf</span>
+                        </li>
+                    </ul>
+                </section>
+
+                {#                <section class="course-schedule">#}
+                {#                    <h3>Calendrier des séances</h3>#}
+                {#                    <div class="schedule-list">#}
+                {#                        {% for session in course.schedule %}#}
+                {#                            <div class="schedule-item">#}
+                {#                                <div class="session-date">{{ session.date }}</div>#}
+                {#                                <div class="session-details">#}
+                {#                                    <h4>{{ session.title }}</h4>#}
+                {#                                    <p>{{ session.time }} - {{ session.location }}</p>#}
+                {#                                </div>#}
+                {#                            </div>#}
+                {#                        {% endfor %}#}
+                {#                    </div>#}
+                {#                </section>#}
+
+                <section class="course-assignments">
+                    <h3>Devoirs et Projets</h3>
+                    <ul class="assignment-list">
+                        <li class="assignment-item">
+                            <h4>Titre</h4>
+                            <p>Date limite : 12/21/24</p>
+                            <p>Describe</p>
+                            <a href="#" class="btn-submit">Soumettre</a>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="course-forum">
+                    <h3>Forum du cours</h3>
+                    <div class="forum-posts">
+                        {% for post in course.forum_posts %}
+                            <div class="forum-post">
+                                <div class="post-header">
+                                    <img src="{{ post.author_avatar }}" alt="{{ post.author_name }}" class="avatar">
+                                    <div>
+                                        <h4>{{ post.author_name }}</h4>
+                                        <span>{{ post.date }}</span>
+                                    </div>
+                                </div>
+                                <p>{{ post.content }}</p>
+                                <div class="post-actions">
+                                    <button class="btn-reply">Répondre</button>
+                                    <span>{{ post.replies_count }} réponses</span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <form class="new-post-form">
+                        <textarea placeholder="Écrivez votre message ici..."></textarea>
+                        <button type="submit" class="btn-post">Poster</button>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+{% endblock %}

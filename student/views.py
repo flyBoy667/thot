@@ -5,3 +5,7 @@ from django.shortcuts import render
 
 def courses(request):
     return render(request, 'student/cours.html')
+
+
+def courses_detail(request):
+    return render(request, 'student/courses-details.html')
