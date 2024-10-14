@@ -4,6 +4,8 @@ from course.models import Course
 
 
 class CourseForm(forms.ModelForm):
+    add_course = forms.BooleanField(widget=forms.HiddenInput, initial=True)
+
     class Meta:
         model = Course
         fields = '__all__'

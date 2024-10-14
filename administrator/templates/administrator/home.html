@@ -69,13 +69,18 @@
                         <h3>Liste des cours</h3>
                         <ul class="admin-list" id="coursList">
                             <!-- Les cours seront ajoutés dynamiquement ici -->
+                            {% for course in courses %}
+                                <li>
+                                    {{ course.name }}
+                                </li>
+                            {% endfor %}
                         </ul>
                     </div>
                     <div class="form-container">
                         <h3>Ajouter un cours</h3>
                         <form id="addCoursForm">
                             {% for field in course_form %}
-                            	{{ field }}
+                                {{ field }}
                             {% endfor %}
 
                             <button type="submit">Ajouter le cours</button>

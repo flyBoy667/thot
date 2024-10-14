@@ -4,6 +4,8 @@ from sector.models import Sector
 
 
 class SectorForm(forms.ModelForm):
+    add_sector = forms.BooleanField(widget=forms.HiddenInput, initial=True)
+
     class Meta:
         model = Sector
         fields = '__all__'
