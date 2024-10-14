@@ -21,7 +21,7 @@
                 <li><a href="{% url 'home' %}"><i class="fas fa-home"></i> Retour au site</a></li>
             </ul>
             <div class="user-profile">
-                <img src="{% static 'images/admin.png' %}" alt="Photo de l'admin" width="40" height="40">
+                <img src="{% static 'images/admin_icon.png' %}" alt="Photo de l'admin" width="40" height="40">
                 <span>Admin</span>
             </div>
             <a href="{% url 'logout' %}" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
@@ -74,14 +74,10 @@
                     <div class="form-container">
                         <h3>Ajouter un cours</h3>
                         <form id="addCoursForm">
-                            <input type="text" id="coursName" placeholder="Nom du cours" required>
-                            <textarea id="coursDescription" placeholder="Description du cours" required></textarea>
-                            <select id="coursFiliere" required>
-                                <option value="">Sélectionner une filière</option>
-                                <!-- Les options seront ajoutées dynamiquement ici -->
-                            </select>
-                            <input type="text" id="coursCode" placeholder="Code du cours" required>
-                            <input type="number" id="coursCredits" placeholder="Nombre de crédits" required>
+                            {% for field in course_form %}
+                            	{{ field }}
+                            {% endfor %}
+
                             <button type="submit">Ajouter le cours</button>
                         </form>
                     </div>

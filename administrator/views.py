@@ -1,5 +1,6 @@
 from django.shortcuts import render
 
+from course.forms import CourseForm
 from sector.forms import SectorForm
 from sector.models import Sector
 
@@ -9,6 +10,7 @@ from sector.models import Sector
 def home_page(request):
     sectors = Sector.objects.all()
     sector_form = SectorForm()
+    course_form = CourseForm()
 
     if request.method == 'POST':
         sector_form = SectorForm(request.POST)
@@ -17,6 +19,7 @@ def home_page(request):
 
     context = {
         'sector_form': sector_form,
-        'sectors': sectors
+        'sectors': sectors,
+        'course_form': course_form
     }
     return render(request, 'administrator/home.html', context=context)
