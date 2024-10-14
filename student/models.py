@@ -9,3 +9,6 @@ from sector.models import Sector
 class Student(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, primary_key=True)
     sector = models.ForeignKey(Sector, on_delete=models.SET_NULL, null=True)
+
+    def __str__(self):
+        return self.user.__str__()

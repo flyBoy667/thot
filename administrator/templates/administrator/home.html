@@ -22,7 +22,7 @@
             </ul>
             <div class="user-profile">
                 <img src="{% static 'images/admin_icon.png' %}" alt="Photo de l'admin" width="40" height="40">
-                <span>Admin</span>
+                <span>{{ user.username }}</span>
             </div>
             <a href="{% url 'logout' %}" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
         </nav>
@@ -71,7 +71,7 @@
                             <!-- Les cours seront ajoutés dynamiquement ici -->
                             {% for course in courses %}
                                 <li>
-                                    {{ course.name }}
+                                    {{ course.name }} - {{ course.sector }}
                                 </li>
                             {% endfor %}
                         </ul>
@@ -83,7 +83,6 @@
                             {% for field in course_form %}
                                 {{ field }}
                             {% endfor %}
-
                             <button type="submit">Ajouter le cours</button>
                         </form>
                     </div>
@@ -101,13 +100,18 @@
                     </div>
                     <div class="form-container">
                         <h3>Ajouter un étudiant</h3>
-                        <form id="addEtudiantForm">
-                            <input type="text" id="etudiantName" placeholder="Nom de l'étudiant" required>
-                            <input type="email" id="etudiantEmail" placeholder="Email de l'étudiant" required>
-                            <select id="etudiantFiliere" required>
-                                <option value="">Sélectionner une filière</option>
-                                <!-- Les options seront ajoutées dynamiquement ici -->
-                            </select>
+                        <form id="addEtudiantForm" method="post" action="">
+                        {% csrf_token %}
+                            {#                            <input type="text" id="etudiantName" placeholder="Nom de l'étudiant" required>#}
+                            {#                            <input type="email" id="etudiantEmail" placeholder="Email de l'étudiant" required>#}
+                            {#                            <select id="etudiantFiliere" required>#}
+                            {#                                <option value="">Sélectionner une filière</option>#}
+                            {#                                <!-- Les options seront ajoutées dynamiquement ici -->#}
+                            {#                            </select>#}
+                            {% for field in student_to_sector_form %}
+                                {{ field }}
+                            {% endfor %}
+
                             <button type="submit">Ajouter l'étudiant</button>
                         </form>
                     </div>
