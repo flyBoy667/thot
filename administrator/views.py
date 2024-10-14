@@ -21,6 +21,7 @@ def home_page(request):
             if sector_form.is_valid():
                 sector_form.save()
         elif 'add_course' in request.POST:
+            print('Please')
             course_form = CourseForm(request.POST)
             if course_form.is_valid():
                 course_form.save()

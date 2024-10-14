@@ -78,7 +78,8 @@
                     </div>
                     <div class="form-container">
                         <h3>Ajouter un cours</h3>
-                        <form id="addCoursForm">
+                        <form id="addCoursForm" action="" method="post">
+                            {% csrf_token %}
                             {% for field in course_form %}
                                 {{ field }}
                             {% endfor %}
