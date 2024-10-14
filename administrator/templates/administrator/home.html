@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block style %}
+    {% static 'css/student/home.css' %}
+{% endblock %}
+{% block js %}
+    {% static 'js/administrator/app.js' %}
+{% endblock %}
+{% block content %}
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <img src="{% static 'images/school_logo.avif' %}" alt="Logo de l'université" width="50" height="50">
+                <span>Thot Admin</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="#"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
+                <li><a href="#filieres"><i class="fas fa-graduation-cap"></i> Filières</a></li>
+                <li><a href="#cours"><i class="fas fa-book"></i> Cours</a></li>
+                <li><a href="#etudiants"><i class="fas fa-users"></i> Étudiants</a></li>
+                <li><a href="{% url 'home' %}"><i class="fas fa-home"></i> Retour au site</a></li>
+            </ul>
+            <div class="user-profile">
+                <img src="{% static 'images/admin.png' %}" alt="Photo de l'admin" width="40" height="40">
+                <span>Admin</span>
+            </div>
+            <a href="{% url 'logout' %}" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+        </nav>
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Tableau de bord administrateur</h1>
+                <div class="header-actions">
+                    <button class="notification-btn"><i class="fas fa-bell"></i></button>
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                </div>
+            </header>
+
+            <section id="filieres" class="admin-section">
+                <h2>Gestion des filières</h2>
+                <div class="admin-grid">
+                    <div class="list-container">
+                        <h3>Liste des filières</h3>
+                        <ul class="admin-list" id="filieresList">
+                            <!-- Les filières seront ajoutées dynamiquement ici -->
+                            {% for sector in sectors %}
+                                <li>
+                                    {{ sector.name }}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="form-container">
+                        <h3>Ajouter une filière</h3>
+                        <form id="addFiliereForm" action="" method="post">
+                            {% csrf_token %}
+                            {% for field in sector_form %}
+                                {{ field }}
+                            {% endfor %}
+                            <button type="submit">Ajouter la filière</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cours" class="admin-section">
+                <h2>Gestion des cours</h2>
+                <div class="admin-grid">
+                    <div class="list-container">
+                        <h3>Liste des cours</h3>
+                        <ul class="admin-list" id="coursList">
+                            <!-- Les cours seront ajoutés dynamiquement ici -->
+                        </ul>
+                    </div>
+                    <div class="form-container">
+                        <h3>Ajouter un cours</h3>
+                        <form id="addCoursForm">
+                            <input type="text" id="coursName" placeholder="Nom du cours" required>
+                            <textarea id="coursDescription" placeholder="Description du cours" required></textarea>
+                            <select id="coursFiliere" required>
+                                <option value="">Sélectionner une filière</option>
+                                <!-- Les options seront ajoutées dynamiquement ici -->
+                            </select>
+                            <input type="text" id="coursCode" placeholder="Code du cours" required>
+                            <input type="number" id="coursCredits" placeholder="Nombre de crédits" required>
+                            <button type="submit">Ajouter le cours</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section id="etudiants" class="admin-section">
+                <h2>Gestion des étudiants</h2>
+                <div class="admin-grid">
+                    <div class="list-container">
+                        <h3>Liste des étudiants</h3>
+                        <ul class="admin-list" id="etudiantsList">
+                            <!-- Les étudiants seront ajoutés dynamiquement ici -->
+                        </ul>
+                    </div>
+                    <div class="form-container">
+                        <h3>Ajouter un étudiant</h3>
+                        <form id="addEtudiantForm">
+                            <input type="text" id="etudiantName" placeholder="Nom de l'étudiant" required>
+                            <input type="email" id="etudiantEmail" placeholder="Email de l'étudiant" required>
+                            <select id="etudiantFiliere" required>
+                                <option value="">Sélectionner une filière</option>
+                                <!-- Les options seront ajoutées dynamiquement ici -->
+                            </select>
+                            <button type="submit">Ajouter l'étudiant</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+{% endblock %}

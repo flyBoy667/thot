@@ -39,7 +39,8 @@ INSTALLED_APPS = [
     "student.apps.StudentConfig",
     "sector.apps.SectorConfig",
     "course.apps.CourseConfig",
-    "professor.apps.ProfessorConfig"
+    "professor.apps.ProfessorConfig",
+    "administrator.apps.AdministratorConfig"
 ]
 
 MIDDLEWARE = [

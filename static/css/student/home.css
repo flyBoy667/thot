@@ -13,6 +13,15 @@
     --danger-color: #dc3545;
     --border-radius: 10px;
     --transition: all 0.3s ease;
+    --hover-color: #3a5bd9;
+
+}
+
+.dark-theme {
+    --background-color: #1a1a1a;
+    --surface-color: #2c2c2c;
+    --text-color: #e0e0e0;
+    --text-color-light: #a0a0a0;
 }
 
 * {
@@ -763,4 +772,103 @@ body {
         margin-left: 0;
         margin-top: 0.5rem;
     }
+}
+
+.admin-section {
+    background-color: var(--surface-color);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.admin-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.list-container, .form-container {
+    background-color: var(--background-color);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+}
+
+.list-container h3, .form-container h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.admin-list {
+    list-style: none;
+    padding: 0;
+}
+
+.admin-list li {
+    background-color: var(--surface-color);
+    border-radius: var(--border-radius);
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-list li:last-child {
+    margin-bottom: 0;
+}
+
+.admin-list li button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--danger-color);
+    transition: color 0.3s ease;
+}
+
+.admin-list li button:hover {
+    color: var(--hover-color);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form input, form textarea, form select {
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    border: 1px solid var(--text-color-light);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+}
+
+form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+form button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: var(--hover-color);
 }
