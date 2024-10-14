@@ -12,7 +12,7 @@ class User(AbstractUser):
     PROFESSOR = 'PROFESSOR'
 
     ROLE_CHOICES = (
-        (STUDENT, 'Etudiant'),
+        (STUDENT, 'Étudiant'),
         (PROFESSOR, 'Professeur'),
     )
 
@@ -20,7 +20,3 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.first_name + ' ' + self.last_name
-
-
-class Professor(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE, primary_key=True)

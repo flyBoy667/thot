@@ -36,7 +36,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     "authentication.apps.AuthenticationConfig",
-    "student.apps.StudentConfig"
+    "student.apps.StudentConfig",
+    "sector.apps.SectorConfig",
+    "course.apps.CourseConfig",
+    "professor.apps.ProfessorConfig"
 ]
 
 MIDDLEWARE = [

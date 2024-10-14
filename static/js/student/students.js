@@ -25,22 +25,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         e.preventDefault();
         const input = chatForm.querySelector('input');
         const message = input.value.trim();
-        console.log(message);
-        console.log(JSON.stringify({message: message}))
 
         if (message) {
-            // Envoyer la requête à Django
-            fetch("http://localhost:8001/open-ai-response", { // Assure-toi que l'URL correspond bien à ta route
+            fetch("http://localhost:8001/open-ai-response/", {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'X-CSRFToken': '{{ csrf_token }}'
                 },
-                body: JSON.stringify({message: message})  // Utiliser le message de l'utilisateur
+                body: JSON.stringify({message: message})
             })
-                .then(response => response.json())  // Conversion de la réponse en JSON
+                .then(response => response.json())
                 .then(data => {
-                    console.log(data)
                     addMessage('ai', data.result);
                 })
                 .catch(error => {
