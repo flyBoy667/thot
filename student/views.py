@@ -1,5 +1,6 @@
 import json
 
+import openai
 from django.shortcuts import render
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -34,8 +35,12 @@ def open_ai_response(request):
         messages.append(
             {"role": "user", "content": data},
         )
-        chat = client.chat.completions.create(model="gpt-3.5-turbo", messages=messages)
-        reply = chat.choices[0].message.content
-        return JsonResponse({"result": reply})
+        try:
+            chat = client.chat.completions.create(model="gpt-3.5-turbo", messages=messages)
+            reply = chat.choices[0].message.content
+            return JsonResponse({"result": reply})
+        except openai.APIError as e:
+            print(e)
+            return JsonResponse({"error": e})
 
     return JsonResponse({"error": "Requête non autorisée."}, status=400)

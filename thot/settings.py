@@ -40,7 +40,8 @@ INSTALLED_APPS = [
     "sector.apps.SectorConfig",
     "course.apps.CourseConfig",
     "professor.apps.ProfessorConfig",
-    "administrator.apps.AdministratorConfig"
+    "administrator.apps.AdministratorConfig",
+    "debug_toolbar"
 ]
 
 MIDDLEWARE = [
@@ -51,6 +52,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'debug_toolbar.middleware.DebugToolbarMiddleware'
 ]
 
 ROOT_URLCONF = 'thot.urls'
@@ -130,3 +132,8 @@ AUTH_USER_MODEL = "authentication.User"
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'login'
 LOGIN_URL = 'login'
+
+# For debug tool bar
+INTERNAL_IPS = [
+    "127.0.0.1",
+]

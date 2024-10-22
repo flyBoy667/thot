@@ -10,10 +10,12 @@ class User(AbstractUser):
 
     STUDENT = 'STUDENT'
     PROFESSOR = 'PROFESSOR'
+    ADMINISTRATOR = 'ADMINISTRATOR'
 
     ROLE_CHOICES = (
         (STUDENT, 'Étudiant'),
         (PROFESSOR, 'Professeur'),
+        (ADMINISTRATOR, 'Administrateur'),
     )
 
     role = models.CharField(choices=ROLE_CHOICES, max_length=20, verbose_name='Rôle', null=True)
