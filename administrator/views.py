@@ -45,4 +45,4 @@ def home_page(request):
         'courses': courses,
         'student_to_sector_form': student_to_sector_form
     }
-    return render(request, 'administrator/home.html', context=context)
+    return render(request, 'administrator/admin_dashboard.html', context=context)

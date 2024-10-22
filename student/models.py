@@ -12,3 +12,8 @@ class Student(models.Model):
 
     def __str__(self):
         return self.user.__str__()
+
+    class Meta:
+        permissions = [
+            ('can_view_student_home', 'Can view admin dashboard')
+        ]

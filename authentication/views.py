@@ -10,7 +10,7 @@ from student.models import Student
 # Create your views here.
 @login_required
 def home_page(request):
-    return render(request, 'student/home.html')
+    return render(request, 'student/student_home.html')
 
 
 def signup_page(request):
