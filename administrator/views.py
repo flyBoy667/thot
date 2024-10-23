@@ -11,7 +11,7 @@ from student.forms import StudentSectorForm
 # Create your views here.
 
 @login_required
-@permission_required('can_view_admin_dashboard', raise_exception=True)
+@permission_required('administrator.can_view_admin_dashboard', raise_exception=True)
 def home_page(request):
     sectors = Sector.objects.all()
     courses = Course.objects.all()

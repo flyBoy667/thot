@@ -5,6 +5,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import permission_required
 from django.contrib.auth.decorators import login_required
 
+from administrator.models import Administrator
 from authentication.forms import SignupForm, LoginForm
 from professor.models import Professor
 from student.models import Student
@@ -13,11 +14,13 @@ from student.models import Student
 # Create your views here.
 
 
-def redirect_login_user(user):
+def redirect_login_user(user, request):
     if user.groups.filter(name='students').exists():
-        return redirect('home')
+        return redirect('home-student')
     elif user.groups.filter(name='administrators').exists():
-        return redirect('administrator')
+        return redirect('home-admin')
+    elif user.groups.filter(name='professors').exists():
+        return redirect('login')
     else:
         return HttpResponse('Error')
 
@@ -40,12 +43,7 @@ def login_user(request):
             user = authenticate(username=username, password=password)
             if user is not None:
                 login(request, user)
-                if user.groups.filter(name='students').exists():
-                    return redirect('home-student')
-                elif user.groups.filter(name='administrators').exists():
-                    return redirect('home-admin')
-                elif user.groups.filter(name='professors').exists():
-                    return redirect('login')
+                return redirect_login_user(user, request)
             else:
                 errors = 'Login ou mot de passe incorrect'
     context = {
@@ -67,9 +65,11 @@ def signup_page(request):
                 Professor.objects.create(user=user)
             elif user.role == user.STUDENT:
                 Student.objects.create(user=user)
+            elif user.role == user.ADMINISTRATOR:
+                Administrator.objects.create(user=user)
 
             login(request, user)
-            return redirect('home')
+            return redirect_login_user(user, request)
     return render(request, 'authentication/signup_page.html', {'form': form})
 
 
