@@ -1,5 +1,5 @@
 from django.db import models
-from django.contrib.auth.models import AbstractUser
+from django.contrib.auth.models import AbstractUser, Group
 
 
 # Create your models here.
@@ -22,3 +22,15 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.first_name + ' ' + self.last_name
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        if self.role == self.ADMINISTRATOR:
+            group = Group.objects.get(name='administrators')
+            group.user_set.add(self)
+        elif self.role == self.PROFESSOR:
+            group = Group.objects.get(name='professors')
+            group.user_set.add(self)
+        elif self.role == self.STUDENT:
+            group = Group.objects.get(name='students')
+            group.user_set.add(self)

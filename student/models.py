@@ -15,5 +15,5 @@ class Student(models.Model):
 
     class Meta:
         permissions = [
-            ('can_view_student_home', 'Can view admin dashboard')
+            ('can_view_student_home', 'Can view student home')
         ]

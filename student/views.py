@@ -1,5 +1,5 @@
 import json
-
+from django.contrib.auth.decorators import permission_required, login_required
 import openai
 from django.shortcuts import render
 from django.http import JsonResponse
@@ -18,6 +18,12 @@ messages = [
 
 
 # Create your views here.
+
+@login_required
+@permission_required(['student.can_view_student_home'], raise_exception=True)
+def home_page(request):
+    return render(request, 'student/student_home.html')
+
 
 def courses(request):
     return render(request, 'student/cours.html')

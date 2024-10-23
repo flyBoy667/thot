@@ -22,6 +22,6 @@ import administrator.views
 urlpatterns = [
                   path('admin/', admin.site.urls),
                   path('', include('authentication.urls')),
-                  path('', include('student.urls')),
-                  path('administrator/', administrator.views.home_page, name='administrator')
+                  path('student/', include('student.urls')),
+                  path('administrator/', include('administrator.urls')),
               ] + debug_toolbar_urls()

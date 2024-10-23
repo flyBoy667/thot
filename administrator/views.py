@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, permission_required
 
 from course.forms import CourseForm
 from course.models import Course
@@ -11,6 +11,7 @@ from student.forms import StudentSectorForm
 # Create your views here.
 
 @login_required
+@permission_required('can_view_admin_dashboard', raise_exception=True)
 def home_page(request):
     sectors = Sector.objects.all()
     courses = Course.objects.all()

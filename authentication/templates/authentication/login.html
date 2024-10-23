@@ -5,8 +5,8 @@
     {% static 'css/register.css' %}
 {% endblock %}
 {% block content %}
-    {% if form.errors %}
-        <p>Your username and password didn't match. Please try again.</p>
+    {% if errors %}
+        <p>{{ errors }}</p>
     {% endif %}
     <div class="container">
         <div class="login-box">
