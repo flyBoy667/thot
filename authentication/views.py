@@ -32,7 +32,7 @@ def home_page(request):
 
 def login_user(request):
     if request.user.is_authenticated:
-        return redirect(request.user.home_url)
+        return redirect(request.user.home_url())
 
     form = LoginForm()
     errors = None
