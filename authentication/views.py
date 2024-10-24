@@ -2,8 +2,7 @@ from django.conf import settings
 from django.contrib.auth import login, logout, authenticate
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
-from django.contrib.auth.decorators import permission_required
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import permission_required, login_required
 
 from administrator.models import Administrator
 from authentication.forms import SignupForm, LoginForm
@@ -32,6 +31,9 @@ def home_page(request):
 
 
 def login_user(request):
+    if request.user.is_authenticated:
+        return redirect(request.user.home_url)
+
     form = LoginForm()
     errors = None
 

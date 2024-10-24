@@ -12,6 +12,10 @@ class User(AbstractUser):
     PROFESSOR = 'PROFESSOR'
     ADMINISTRATOR = 'ADMINISTRATOR'
 
+    ADMIN_HOME_URL = 'home-admin'
+    STUDENT_HOME_URL = 'home-student'
+    PROFESSOR_HOME_URL = ''
+
     ROLE_CHOICES = (
         (STUDENT, 'Étudiant'),
         (PROFESSOR, 'Professeur'),
@@ -22,6 +26,14 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.first_name + ' ' + self.last_name
+
+    def home_url(self):
+        if self.role == self.ADMINISTRATOR:
+            return self.ADMIN_HOME_URL
+        elif self.role == self.PROFESSOR:
+            return self.PROFESSOR_HOME_URL
+        elif self.role == self.STUDENT:
+            return self.STUDENT_HOME_URL
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
