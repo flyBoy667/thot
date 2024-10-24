@@ -15,11 +15,11 @@ from student.models import Student
 
 def redirect_login_user(user, request):
     if user.groups.filter(name='students').exists():
-        return redirect('home-student')
+        return redirect(user.STUDENT_HOME_URL)
     elif user.groups.filter(name='administrators').exists():
-        return redirect('home-admin')
+        return redirect(user.ADMIN_HOME_URL)
     elif user.groups.filter(name='professors').exists():
-        return redirect('login')
+        return redirect(user.ADMIN_HOME_URL)
     else:
         return HttpResponse('Error')
 
